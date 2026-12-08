@@ -14,6 +14,8 @@ def validate(output_path: str) -> None:
     assert 1 <= len(entry) <= 160
     assert not entry_bytes.endswith(b"\n")
     assert b"\r" not in entry_bytes
+    assert entry == entry.strip()
+    assert entry.endswith(".") and entry[:-1].find(".") == -1
     assert entry == ENTRY
 
 
